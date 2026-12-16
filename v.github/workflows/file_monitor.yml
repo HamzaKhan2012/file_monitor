@@ -1,0 +1,28 @@
+name: File monitor alert
+
+on:
+  workflow_dispatch:
+    inputs:
+      changed_file:
+        description: "File that changed"
+        required: true
+      change_category:
+        description: "Category of the change"
+        required: true
+
+jobs:
+  alert:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Report change
+        env:
+          CHANGED_FILE: ${{ inputs.changed_file }}
+          CATEGORY: ${{ inputs.change_category }}
+        run: |
+          echo "File: $CHANGED_FILE"
+          echo "Category: $CATEGORY"
+          {
+            echo "## File change detected"
+            echo "- **File:** $CHANGED_FILE"
+            echo "- **Category:** $CATEGORY"
+          } >> "$GITHUB_STEP_SUMMARY"
